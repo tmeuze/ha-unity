@@ -1,0 +1,18 @@
+# Wait before taking new releases (conformIT decision #26): 7 days, and 14 for
+# major versions where Dependabot supports semver keys (not github-actions).
+# Dependabot does not apply the cooldown to security updates.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+      semver-major-days: 14

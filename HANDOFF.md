@@ -19,8 +19,7 @@ label AND area on a common floor), and its domain is on a fixed list.
 - Repo: `github.com/tmeuze/ha-unity`. The integration is merged to `main`
   (HACS pulls the default branch). CI (hassfest, HACS, tests) is green.
 - Formerly named **PropSense**. See "Rename" below for what that changed.
-- Version `0.3.0` (tags `v0.2.0` exist; 0.2.1 is on `main` without a tag; 0.3.0
-  is not yet merged or tagged when this was written: check `git log`).
+- Version `0.3.0` (tags `v0.2.0` and `v0.3.0` exist; 0.3.0 is released; 0.2.1 has no tag).
 - License: MIT. Git identity is the owner's; commits end with the
   `Co-Authored-By: Claude ...` trailer the session reminder specifies. **Only
   push when the user asks.**

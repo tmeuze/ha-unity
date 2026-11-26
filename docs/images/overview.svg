@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+<title id="t">Unity overview</title><desc id="d">Three layers. At the top, the hub, where labels, floors and areas feed a policy and a command check. In the middle, an MQTT broker that carries retained topics and keeps each instance to its own topics. At the bottom, the children, which see only their own entities and send commands back up to the hub.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#16202b;--mute:#566474;--card:#ffffff;
+--b:#e8f0fd;--bs:#2f6fdb;--g:#e6f5ec;--gs:#1f8a4c;--t:#e3f4f6;--ts:#16808f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1620;--ink:#e6edf5;--mute:#98a6b6;--card:#18222e;
+--b:#15233b;--bs:#6aa2ff;--g:#12291d;--gs:#4cc27f;--t:#10292e;--ts:#4dc1d1}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.h{font-size:15px;font-weight:700}.s{font-size:11.5px;fill:var(--mute)}.c{font-size:12.5px;font-weight:600}.cs{font-size:10.5px;fill:var(--mute)}
+</style>
+<rect width="960" height="400" rx="14" fill="var(--bg)"/>
+
+<rect x="48" y="16" width="864" height="116" rx="12" fill="var(--b)" stroke="var(--bs)" stroke-width="1.5"/>
+<text class="h" x="64" y="42">1  Hub</text>
+<text class="s" x="64" y="62">Where the rules live</text>
+<rect x="260" y="40" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--bs)" stroke-opacity=".55"/>
+<text class="c" x="272" y="64">Labels, floors, areas</text><text class="cs" x="272" y="84">set in your own UI</text>
+<rect x="466" y="40" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--bs)" stroke-opacity=".55"/>
+<text class="c" x="478" y="64">Policy</text><text class="cs" x="478" y="84">label AND floor, else nothing</text>
+<rect x="672" y="40" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--bs)" stroke-opacity=".55"/>
+<text class="c" x="684" y="64">Command check</text><text class="cs" x="684" y="84">re-read for every command</text>
+
+<rect x="48" y="144" width="864" height="104" rx="12" fill="var(--t)" stroke="var(--ts)" stroke-width="1.5"/>
+<text class="h" x="64" y="170">2  MQTT broker</text>
+<text class="s" x="64" y="190">Keeps each child apart</text>
+<rect x="260" y="168" width="290" height="64" rx="8" fill="var(--card)" stroke="var(--ts)" stroke-opacity=".55"/>
+<text class="c" x="272" y="192">State and discovery, going down</text><text class="cs" x="272" y="212">retained, under each child's own prefix</text>
+<rect x="566" y="168" width="296" height="64" rx="8" fill="var(--card)" stroke="var(--ts)" stroke-opacity=".55"/>
+<text class="c" x="578" y="192">Commands, going up</text><text class="cs" x="578" y="212">one broker user per instance, set by an ACL</text>
+
+<rect x="48" y="260" width="864" height="116" rx="12" fill="var(--g)" stroke="var(--gs)" stroke-width="1.5"/>
+<text class="h" x="64" y="286">3  Children</text>
+<text class="s" x="64" y="306">Need only MQTT</text>
+<rect x="260" y="284" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--gs)" stroke-opacity=".55"/>
+<text class="c" x="272" y="308">Child alpha</text><text class="cs" x="272" y="328">sees only its own entities</text>
+<rect x="466" y="284" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--gs)" stroke-opacity=".55"/>
+<text class="c" x="478" y="308">Child beta</text><text class="cs" x="478" y="328">sees only its own entities</text>
+<rect x="672" y="284" width="190" height="64" rx="8" fill="var(--card)" stroke="var(--gs)" stroke-opacity=".55"/>
+<text class="c" x="684" y="308">Guest thermostat</text><text class="cs" x="684" y="328">target only, inside a range</text>
+</svg>
