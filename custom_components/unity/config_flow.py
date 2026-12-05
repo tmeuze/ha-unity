@@ -1,4 +1,4 @@
-"""Config flow: one hub, and one subentry per child instance."""
+"""Config flow: choose hub or child; a hub has one subentry per child instance."""
 from __future__ import annotations
 
 from typing import Any
@@ -30,6 +30,7 @@ from .const import (
     CONF_MAX_TEMP,
     CONF_MIN_TEMP,
     CONF_OBJECT,
+    CONF_ROLE,
     CONF_TARGET_SENSOR,
     CONF_UNIT,
     CONF_UNIT_FLOORS,
@@ -38,6 +39,8 @@ from .const import (
     DEFAULT_BLOCKED,
     DEFAULT_HUB_STATUS,
     DOMAIN,
+    ROLE_CHILD,
+    ROLE_HUB,
     SUBENTRY_CHILD,
     SUBENTRY_CLIMATE,
 )
@@ -90,14 +93,37 @@ class UnityConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        return self.async_show_menu(step_id="user", menu_options=[ROLE_HUB, ROLE_CHILD])
+
+    async def async_step_hub(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             errors = _validate_hub(user_input)
             if not errors:
-                return self.async_create_entry(title="Unity", data=user_input)
+                return self.async_create_entry(title="Unity", data={**user_input, CONF_ROLE: ROLE_HUB})
         return self.async_show_form(
-            step_id="user", data_schema=_hub_schema(user_input or {}), errors=errors
+            step_id="hub", data_schema=_hub_schema(user_input or {}), errors=errors
         )
+
+    async def async_step_child(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            if not valid_unit(user_input[CONF_UNIT]):
+                errors[CONF_UNIT] = "invalid_unit"
+            else:
+                return self.async_create_entry(
+                    title=f"Unity child: {user_input[CONF_UNIT]}",
+                    data={CONF_UNIT: user_input[CONF_UNIT], CONF_ROLE: ROLE_CHILD},
+                )
+        schema = vol.Schema(
+            {vol.Required(CONF_UNIT, default=(user_input or {}).get(CONF_UNIT, "")): selector.TextSelector()}
+        )
+        return self.async_show_form(step_id="child", data_schema=schema, errors=errors)
+
+    @classmethod
+    @callback
+    def async_supports_options_flow(cls, config_entry: ConfigEntry) -> bool:
+        return config_entry.data.get(CONF_ROLE, ROLE_HUB) == ROLE_HUB
 
     @staticmethod
     @callback
@@ -109,6 +135,8 @@ class UnityConfigFlow(ConfigFlow, domain=DOMAIN):
     def async_get_supported_subentry_types(
         cls, config_entry: ConfigEntry
     ) -> dict[str, type[ConfigSubentryFlow]]:
+        if config_entry.data.get(CONF_ROLE, ROLE_HUB) != ROLE_HUB:
+            return {}
         return {SUBENTRY_CHILD: ChildSubentryFlow, SUBENTRY_CLIMATE: ClimateSubentryFlow}
 
 
@@ -120,7 +148,9 @@ class UnityOptionsFlow(OptionsFlowWithReload):
         if user_input is not None:
             errors = _validate_hub(user_input)
             if not errors:
-                self.hass.config_entries.async_update_entry(self.config_entry, data=user_input)
+                self.hass.config_entries.async_update_entry(
+                    self.config_entry, data={**user_input, CONF_ROLE: ROLE_HUB}
+                )
                 return self.async_create_entry(data={})
         return self.async_show_form(
             step_id="init",

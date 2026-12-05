@@ -6,6 +6,11 @@ from .topics import DEFAULT_HUB_STATUS_TOPIC
 
 DOMAIN = "unity"
 
+# Which side this instance is. Entries made before roles existed are hubs.
+CONF_ROLE = "role"
+ROLE_HUB = "hub"
+ROLE_CHILD = "child"
+
 # Hub config entry data.
 CONF_HUB_STATUS_TOPIC = "hub_status_topic"
 CONF_COMMON_LABEL = "common_label"

@@ -141,6 +141,11 @@ CASES = [
     ("hub", "publish", "homeassistant/light/x/config", "deny"),
     ("nobody", "subscribe", "alpha/#", "deny"),
     ("nobody", "publish", "anything/at/all", "deny"),
+    # a child's update report (see updates.py)
+    ("alpha", "publish", "alpha/unity/updates", "allow"),
+    ("beta", "publish", "alpha/unity/updates", "deny"),
+    ("alpha", "publish", "alpha/unity/other", "deny"),
+    ("hub", "subscribe", "alpha/unity/updates", "allow"),
     # Unity's own climate topics (see climate.py)
     ("alpha", "subscribe", "alpha/climate/kitchen/current", "allow"),
     ("alpha", "subscribe", "alpha/climate/kitchen/target/state", "allow"),

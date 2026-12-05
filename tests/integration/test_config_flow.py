@@ -9,6 +9,8 @@ from .conftest import make_entry
 
 async def _start_hub(hass: HomeAssistant, world, **user) -> dict:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["type"] is FlowResultType.MENU
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "hub"})
     assert result["type"] is FlowResultType.FORM
     data = {
         "hub_status_topic": "ha-unity/hub/status",
@@ -44,6 +46,7 @@ async def test_hub_validation(hass: HomeAssistant, mqtt_mock, world) -> None:
 
 async def test_hub_without_a_common_label_is_allowed(hass: HomeAssistant, mqtt_mock, world) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "hub"})
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {"hub_status_topic": "ha-unity/hub/status", "area_prefix_regex": "", "blocked_cover_classes": ["garage"]},

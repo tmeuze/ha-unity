@@ -6,8 +6,13 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
+from .const import CONF_ROLE, ROLE_CHILD, ROLE_HUB
+
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, Any]:
+    if entry.data.get(CONF_ROLE, ROLE_HUB) == ROLE_CHILD:
+        child = entry.runtime_data
+        return {"child": {"unit": child.unit, "pending_updates": [u.as_dict() for u in child.pending]}}
     hub = entry.runtime_data
     return {
         "hub": {

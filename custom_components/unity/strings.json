@@ -2,6 +2,14 @@
   "config": {
     "step": {
       "user": {
+        "title": "Set up Unity",
+        "description": "Which instance is this? Choose the hub for the instance that owns your devices.",
+        "menu_options": {
+          "hub": "Hub: share entities with other instances",
+          "child": "Child: report this instance's updates to the hub"
+        }
+      },
+      "hub": {
         "title": "Unity hub",
         "description": "Settings shared by every child instance. Add each child afterwards with “Add child instance”. Children only ever see entities that carry their label on one of their floors, or the common label on a common floor.",
         "data": {
@@ -18,15 +26,26 @@
           "area_prefix_regex": "Optional regex for a prefix on hub area names that must not reach a child. For example `^L[0-9]+ ` turns “L2 Kitchen” into “Kitchen”. A trailing space is optional; leftover spaces are trimmed.",
           "blocked_cover_classes": "Covers of these device classes are never shown to a child."
         }
+      },
+      "child": {
+        "title": "Unity child",
+        "description": "This instance tells the hub which updates are waiting here. It installs nothing and takes no instructions from the hub. Shared entities still arrive through the MQTT integration.",
+        "data": {
+          "unit": "Unit name"
+        },
+        "data_description": {
+          "unit": "The same name the hub and the broker use for this instance."
+        }
       }
     },
     "error": {
       "invalid_topic": "Use a concrete topic without wildcards or empty levels.",
       "invalid_regex": "That is not a valid regular expression.",
-      "common_pair": "Set both the common label and the common floors, or neither."
+      "common_pair": "Set both the common label and the common floors, or neither.",
+      "invalid_unit": "Use lowercase letters, digits, “-” and “_” (no slashes or wildcards)."
     },
     "abort": {
-      "single_instance_allowed": "Unity is already set up."
+      "single_instance_allowed": "Unity is already set up on this instance."
     }
   },
   "options": {
